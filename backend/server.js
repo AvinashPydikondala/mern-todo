@@ -7,6 +7,7 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
+
 // MongoDB connection
 mongoose.connect(process.env.MONGO_URI, {
     useNewUrlParser: true,
@@ -18,5 +19,14 @@ mongoose.connect(process.env.MONGO_URI, {
 const todoRoutes = require("./routes/todoRoutes");
 app.use("/api/todos", todoRoutes);
 
+
+
 const PORT = process.env.PORT || 5000;
+
+// Simple test route for root
+app.get('/', (req, res) => {
+  res.send('Server is running!');
+});
+
+
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
